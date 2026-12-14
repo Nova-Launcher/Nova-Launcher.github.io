@@ -388,7 +388,16 @@ const speakingLessons=[
 {u:5,t:'A time I helped someone',s:[['Hello, everyone.','He-lâu, ev-ri-oăn.','Xin chào mọi người.'],['I want to share a time when I helped someone.','Ai want tu sheờ ờ taim wen ai helpt sâm-wân.','Tôi muốn chia sẻ một lần tôi giúp đỡ ai đó.'],['First, my friend needed help with homework.','Phớt, mai frend ni:-đid help with hâu-m-wơ:k.','Đầu tiên, bạn tôi cần giúp đỡ làm bài tập.'],['Second, I explained the lesson and we studied together.','Se-cần, ai ik-splâynd đờ le-sần èn wi stâ-đid tờ-ge-đờ.','Thứ hai, tôi giải thích bài học và chúng tôi học cùng nhau.'],['I was glad to help my friend. Thank you for listening.','Ai woz glad tu help mai frend. Thenk kiu pho lis-sờ-ning.','Tôi vui vì đã giúp được bạn. Cảm ơn mọi người đã lắng nghe.']]},
 {u:5,t:'Advantages and Disadvantages of trying new experiences',s:[['Hello, everyone.','He-lâu, ev-ri-oăn.','Xin chào mọi người.'],['Today, I will talk about Advantages and Disadvantages of trying new experiences.','Tờ-đây, ai wil tok ờ-bao-t ờd-van-ti-jiz èn dis-ờd-van-ti-jiz ờv trai-ing niu ik-s-pi-ri-ần-siz.','Hôm nay, tôi sẽ nói về ưu điểm và nhược điểm của việc thử những trải nghiệm mới.'],['First, new experiences help us learn and become more confident.','Phớt, niu ik-s-pi-ri-ần-siz help ớs lơn èn bi-câm mo:r kon-fi-đầnt.','Đầu tiên, trải nghiệm mới giúp chúng ta học hỏi và tự tin hơn.'],['However, some new things may be difficult at first.','Hao-ev-ờ, sâm niu thingz mâi bi đi-fi-cồt at phớt.','Tuy nhiên, một số điều mới có thể khó khăn lúc đầu.'],['We should try new things carefully and positively. Thank you.','Wi shụđ trai niu thingz keờ-phờ-li èn po-zi-tiv-li. Thenk kiu.','Chúng ta nên thử điều mới một cách cẩn thận và tích cực. Cảm ơn.']]}
 ];
-function renderSpeakingLessons(){const filter=$('speakingUnit').value;const list=speakingLessons.filter(x=>filter==='all'||String(x.u)===filter);$('speakingLessons').innerHTML=list.map((lesson,i)=>'<details class="feature-card" style="margin:10px 0"><summary><b>Unit '+lesson.u+' • '+lesson.t+'</b></summary><div style="padding-top:10px">'+lesson.s.map((line,j)=>'<p><b>'+(j+1)+'. '+line[0]+'</b><br><span class="muted">Cách đọc: '+line[1]+'</span><br><span>Nghĩa: '+line[2]+'</span></p>').join('')+'</div></details>').join('');}
+function renderSpeakingLessons(){
+ const filter=$('speakingUnit').value;
+ const list=speakingLessons.filter(x=>filter==='all'||String(x.u)===filter);
+ const unitNames={1:'Local Community',2:'City Life',3:'Healthy Living for Teens',4:'Remembering the Past',5:'Our Experiences'};
+ const units=[...new Set(list.map(x=>x.u))];
+ $('speakingLessons').innerHTML=units.map(unit=>{
+   const lessons=list.filter(x=>x.u===unit);
+   return '<details class="feature-card speaking-unit" style="margin:10px 0"><summary><b>Unit '+unit+' — '+unitNames[unit]+'</b><span class="muted" style="display:block;font-weight:500">'+lessons.length+' bài nói</span></summary><div style="padding-top:10px">'+lessons.map((lesson,i)=>'<details class="subjectCard speaking-lesson" style="margin:9px 0;padding:10px;border-radius:12px"><summary><b>Bài '+(i+1)+': '+lesson.t+'</b></summary><div style="padding:8px 4px 0">'+lesson.s.map((line,j)=>'<p><b>'+(j+1)+'. '+line[0]+'</b><br><span class="muted">Cách đọc: '+line[1]+'</span><br><span>Nghĩa: '+line[2]+'</span></p>').join('')+'</div></details>').join('')+'</div></details>';
+ }).join('');
+}
 $('speakingUnit').onchange=renderSpeakingLessons;renderSpeakingLessons();
 
 // Holland question bank generated from original statements, 20 items/group
