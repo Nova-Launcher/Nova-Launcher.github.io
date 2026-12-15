@@ -191,7 +191,7 @@ async function api(path,opts={}){const session=readSession();const headers={'api
 const supabase={
  auth:{
   signInWithPassword:async({email,password})=>{const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});if(r.error)return {error:r.error};writeSession(r.data);return {data:r.data,error:null};},
-  signUp:async({email,password})=>api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password,options:{emailRedirectTo:'https://zenhdzai2004-cloud.github.io/to4sieucap9/'}})}),
+  signUp:async({email,password})=>api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password,options:{emailRedirectTo:'https://nova-launcher.github.io/'}})}),
   resendSignup:async(email)=>api('/auth/v1/resend',{method:'POST',body:JSON.stringify({type:'signup',email})}),
   resetPasswordForEmail:async(email)=>api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})}),
   getSession:async()=>({data:{session:readSession()},error:null}),
